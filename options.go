@@ -62,7 +62,7 @@ func WithJournalMode(mode string) Option {
 		if _, exists := c.params["_journal_mode"]; exists {
 			return errors.Join(ErrInvalidConfigOption, fmt.Errorf("_journal_mode already specified"))
 		}
-		m := strings.ToUpper(mode)
+		m := strings.ToUpper(strings.TrimSpace(mode))
 		switch m {
 		case "WAL", "DELETE", "TRUNCATE", "PERSIST", "MEMORY", "OFF":
 			c.params["_journal_mode"] = m
@@ -79,7 +79,7 @@ func WithSynchronous(level string) Option {
 		if _, exists := c.params["_synchronous"]; exists {
 			return errors.Join(ErrInvalidConfigOption, fmt.Errorf("_synchronous already specified"))
 		}
-		l := strings.ToUpper(level)
+		l := strings.ToUpper(strings.TrimSpace(level))
 		switch l {
 		case "OFF", "NORMAL", "FULL", "EXTRA":
 			c.params["_synchronous"] = l
@@ -112,7 +112,7 @@ func WithTempStore(store string) Option {
 		if _, exists := c.pragmas["temp_store"]; exists {
 			return errors.Join(ErrInvalidConfigOption, fmt.Errorf("temp_store already specified"))
 		}
-		s := strings.ToUpper(store)
+		s := strings.ToUpper(strings.TrimSpace(store))
 		switch s {
 		case "DEFAULT", "FILE", "MEMORY":
 			c.pragmas["temp_store"] = s
@@ -173,7 +173,7 @@ func WithSecureDelete(mode string) Option {
 		if _, exists := c.params["_secure_delete"]; exists {
 			return errors.Join(ErrInvalidConfigOption, fmt.Errorf("_secure_delete already specified"))
 		}
-		m := strings.ToUpper(mode)
+		m := strings.ToUpper(strings.TrimSpace(mode))
 		switch m {
 		case "FAST", "ON", "OFF":
 			c.params["_secure_delete"] = m
